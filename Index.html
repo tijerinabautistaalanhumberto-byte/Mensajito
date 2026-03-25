@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconectando...</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --cold-blue: #a2d2ff;
+            --warm-pink: #ffafbd;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, var(--cold-blue), var(--warm-pink));
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        h1 {
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #636e72;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .highlight {
+            color: #0984e3;
+            font-weight: bold;
+        }
+
+        .btn-reset {
+            margin-top: 30px;
+            background: #2d3436;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-reset:hover {
+            background: #ff4d6d;
+            transform: scale(1.05);
+        }
+
+        #final-msg {
+            margin-top: 20px;
+            display: none;
+            color: #d63384;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="status-icon">❄️ ➡️ 🔥</div>
+        <h1>Perdón por el modo "Frizzer"</h1>
+        <p>
+            Pensé que estabas muy ocupada y, por no querer molestarte, <span class="highlight">se me pasó la mano con la frialdad</span>. 
+            <br><br>
+            No fue falta de ganas, fue un mal cálculo de mi parte. ¿Podemos reiniciar la temperatura?
+        </p>
+
+        <button class="btn-reset" onclick="warmUp()">Restaurar calidez</button>
+        <div id="final-msg">¡Señal restaurada! Prometo no volver a ser un pingüino. 🐧✨</div>
+    </div>
+
+    <script>
+        function warmUp() {
+            // Explosión de calidez
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ffafbd', '#ffc3a0', '#ff4d6d']
+            });
+
+            // Cambiar fondo gradualmente a algo más cálido
+            document.body.style.background = "linear-gradient(45deg, #ffafbd, #ffc3a0)";
+            
+            // Mostrar mensaje final
+            document.getElementById('final-msg').style.display = 'block';
+            document.querySelector('.status-icon').innerHTML = '💖';
+            document.querySelector('.btn-reset').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
